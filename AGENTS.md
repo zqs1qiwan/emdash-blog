@@ -152,6 +152,18 @@ npx wrangler deploy    # 自动 provisioning KV(SESSION)/Images/Assets/Worker Lo
 
 **关键交接点**：Passkey 是设备绑定的 WebAuthn 认证，**无头浏览器/Cloudflare Browser Run 无法完成**。agent 可代填前两步，第三步必须由用户本人用自己浏览器打开 `https://<域名>/_emdash/admin/setup` 完成——交付时明确告知用户这一步。
 
+## 访问统计（Cookieless Analytics，2026-12-01 接入）
+
+自托管 cookieless 统计，数据进本库 D1，无第三方、无 cookie。后台报表在 `/_emdash/admin` 侧边栏 **Analytics**（9 个页面）。
+
+- 包：`@infinitnet/cookieless-analytics`（native plugin，不在插件 registry；registry 里的 *Companion* 只是安装向导，不计数据）。
+- 接线三处：`astro.config.mjs` 的 `plugins` 加 `cookielessAnalytics()`、`integrations` 加 `cookielessAnalyticsIntegration()`（必须在 `emdash()` 之后）、布局渲染 `<EmDashHead>`（`src/layouts/Base.astro` 已有）。
+- 页面脚本走中性路径 `/_/e.js`（约 5 KB），事件 POST 到 `/_emdash/api/plugins/cookieless-analytics/in`。
+- 表：`ca_sessions` / `ca_events` / `ca_cube` / `ca_rollup` 等，首次使用自动建表，无需 migration。
+- 指标口径：`pageviews`（浏览）、`ca_sessions`（会话，30 分钟窗口）、`engaged_ms` / `visible_ms`（活跃阅读时长，非墙钟）、`max_scroll`、`channel`/`source`（首触来源）。单篇数据在文章编辑器的 **Traffic** 面板（近 30 天浏览 + 平均停留 + 来源 Top5），需要 Editor 角色。
+- 脚本内置 UA 过滤（bot/headless/puppeteer/playwright/curl），无头浏览器或 curl 访问不会产生数据，验证计数必须用真实浏览器。
+- 免费计划要把设置里的 `capacityProfile` 设 `small`，否则可能撞每日写入限额。
+
 ## 运维
 
 - 重新部署：`npm run deploy`（= astro build && wrangler deploy）
