@@ -1,6 +1,8 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2, sandbox } from "@emdash-cms/cloudflare";
+import cookielessAnalytics from "@infinitnet/cookieless-analytics";
+import cookielessAnalyticsIntegration from "@infinitnet/cookieless-analytics/integration";
 import { aiSearch } from "@emdash-cms/plugin-ai-search";
 import { formsPlugin } from "@emdash-cms/plugin-forms";
 import webhookNotifier from "@emdash-cms/plugin-webhook-notifier";
@@ -19,10 +21,11 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto" }),
 			storage: r2({ binding: "MEDIA" }),
-			plugins: [formsPlugin(), aiSearch()],
+			plugins: [formsPlugin(), aiSearch(), cookielessAnalytics()],
 			sandboxed: [webhookNotifier],
 			sandboxRunner: sandbox(),
 		}),
+		cookielessAnalyticsIntegration(),
 	],
 	fonts: [
 		{
