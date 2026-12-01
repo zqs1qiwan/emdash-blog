@@ -102,6 +102,14 @@ npx wrangler deploy     # ⚠️ push 不会自动部署（CI trigger 分支 mai
 | 50 美元后门 | `50-dollar-backdoor` | zh | published，2026-10-25 |
 | 「身份值 250 亿，AI 安全只值 28 亿」 | `identity-250-ai-security-28` | zh | published，2026-10-27，id `01M5XDXT91Y41CBDQN3PDQ15PW`；122 blocks（2 张 table + 5 张配图：头图 + 4 张正文图，均带 figcaption），category `cyber-security` + tag `research` |
 
+## 内容状态（2026-11-09）
+
+| 内容 | slug | locale | 状态 |
+|---|---|---|---|
+| GPT-6 Cyber 上线，人类安全研究员还剩多少护城河 | `gpt6-cyber-moat` | zh | published，2026-11-09，id `01M6ZF9TDTPX19VW9M7K81TT29`；80 blocks（76 段落 + 1 张 8 行 table + 3 张正文图，均带 figcaption），头图 1600×1200；category `cyber-security` + tag `research` + byline Q 老白；正文 3,331 汉字 |
+
+配图源：`/opt/data/blog-drafts/gpt6_figs.py`（HTML 画布 1600 宽）→ `/opt/data/blog-drafts/gpt6_media.py`（PNG→WebP、R2、media 行）→ `gpt6_publish.py`（MD→HTML→Portable Text→SQL）。
+
 **历史存档（双语化时期，2026-09-02～2026-10-10）**：/en/ 路由与英文翻译条目的完整经验（query 层 locale 显式传递、getTranslations 返回结构、en 条目直插 SQL）已浓缩进 `../multilanguage.md` 与 `../upgrade-deploy.md`，回退时的完整移除步骤也在这两个文件里。若将来重新启用双语，从那里开始。
 
 ## D1 查询参考（远程）
