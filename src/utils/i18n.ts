@@ -20,7 +20,7 @@ export const ui = {
 	noPostsYet: "还没有文章",
 	createFirst: "去后台写第一篇",
 	onThisPage: "本页目录",
-	author: "作者",
+	author: (_n: number) => "作者",
 	published: "发布于",
 	readingTime: "阅读时间",
 	tags: "标签",
